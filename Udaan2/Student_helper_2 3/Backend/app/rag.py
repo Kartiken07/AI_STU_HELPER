@@ -8,18 +8,32 @@ CHUNK_OVERLAP = 50
 TOP_K = 5
 
 _collection = None
+_client = None
 _splitter = None
 
 
+def _create_client():
+    import chromadb
+    from chromadb.api.client import SharedSystemClient
+    SharedSystemClient.clear_system_cache()
+    return chromadb.PersistentClient(path=CHROMA_DIR)
+
+
 def _get_collection():
-    global _collection
-    if _collection is None:
-        import chromadb
-        client = chromadb.PersistentClient(path=CHROMA_DIR)
-        _collection = client.get_or_create_collection(
-            name="documents",
-            metadata={"hnsw:space": "cosine"}
-        )
+    global _collection, _client
+    if _collection is not None:
+        return _collection
+    for attempt in range(2):
+        try:
+            _client = _create_client()
+            _collection = _client.get_or_create_collection(
+                name="documents",
+                metadata={"hnsw:space": "cosine"}
+            )
+            return _collection
+        except ValueError:
+            if attempt == 1:
+                raise
     return _collection
 
 
