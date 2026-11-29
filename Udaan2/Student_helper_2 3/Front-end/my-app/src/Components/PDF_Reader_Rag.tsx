@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Upload, X, Send, FileText, Trash2 } from 'lucide-react';
+import { FormattedText } from './FormattedText';
 import { API, apiPost, apiGet, apiDelete, apiPostFormData } from '../api/config';
 
 interface Message {
@@ -406,9 +407,15 @@ const ChatBotWithFileUpload: React.FC = () => {
                         </div>
                       )}
 
-                      <p style={{ fontSize: '14px', lineHeight: '1.6', margin: 0, whiteSpace: 'pre-wrap' }}>
-                        {message.text}
-                      </p>
+                      {message.isUser ? (
+                        <p style={{ fontSize: '14px', lineHeight: '1.6', margin: 0, whiteSpace: 'pre-wrap' }}>
+                          {message.text}
+                        </p>
+                      ) : (
+                        <div className="formatted-response pdf-response">
+                          <FormattedText text={message.text} />
+                        </div>
+                      )}
 
                       {message.sources && message.sources.length > 0 && (
                         <div style={{
@@ -586,6 +593,107 @@ const ChatBotWithFileUpload: React.FC = () => {
         @keyframes pulse {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.5; }
+        }
+
+        .pdf-response {
+          display: block;
+          font-size: 14px;
+          line-height: 1.65;
+          color: #e5e7eb;
+          overflow-wrap: anywhere;
+        }
+
+        .pdf-response .paragraph { margin: 8px 0; }
+        .pdf-response .paragraph:first-child { margin-top: 0; }
+        .pdf-response .paragraph:last-child { margin-bottom: 0; }
+
+        .pdf-response h1,
+        .pdf-response h2,
+        .pdf-response h3,
+        .pdf-response h4,
+        .pdf-response h5,
+        .pdf-response h6 {
+          margin: 14px 0 7px 0;
+          color: #a78bfa;
+          font-weight: 700;
+          line-height: 1.35;
+        }
+
+        .pdf-response h1 { font-size: 17px; }
+        .pdf-response h2 { font-size: 16px; }
+        .pdf-response h3 { font-size: 15px; }
+        .pdf-response h4,
+        .pdf-response h5,
+        .pdf-response h6 { font-size: 14px; }
+        .pdf-response h1:first-child,
+        .pdf-response h2:first-child,
+        .pdf-response h3:first-child { margin-top: 0; }
+
+        .pdf-response .md-hr {
+          border: 0;
+          border-top: 1px solid rgba(167, 139, 250, 0.25);
+          margin: 12px 0;
+        }
+
+        .pdf-response .md-list {
+          margin: 8px 0;
+          padding-left: 20px;
+        }
+
+        .pdf-response .md-list li { margin: 5px 0; }
+
+        .pdf-response .md-table-wrap {
+          width: 100%;
+          overflow-x: auto;
+          margin: 12px 0;
+          border: 1px solid rgba(167, 139, 250, 0.25);
+          border-radius: 10px;
+        }
+
+        .pdf-response .md-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 13px;
+          line-height: 1.5;
+        }
+
+        .pdf-response .md-table th {
+          padding: 8px 10px;
+          text-align: left;
+          white-space: nowrap;
+          color: #c4b5fd;
+          background: rgba(139, 92, 246, 0.16);
+          border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .pdf-response .md-table td {
+          padding: 8px 10px;
+          vertical-align: top;
+          border-bottom: 1px solid rgba(156, 163, 175, 0.14);
+        }
+
+        .pdf-response .md-table tbody tr:last-child td { border-bottom: none; }
+
+        .pdf-response strong { color: #c4b5fd; font-weight: 600; }
+        .pdf-response em { color: #a7f3d0; }
+
+        .pdf-response code {
+          padding: 2px 5px;
+          border-radius: 5px;
+          background: rgba(17, 24, 39, 0.85);
+          color: #a7f3d0;
+          font-size: 13px;
+        }
+
+        .pdf-response a { color: #93c5fd; text-decoration: underline; }
+
+        .pdf-response .md-quote {
+          margin: 8px 0;
+          padding: 8px 12px;
+          border-left: 3px solid #a78bfa;
+          border-radius: 8px;
+          background: rgba(139, 92, 246, 0.1);
+          color: #d1d5db;
         }
       `}</style>
     </div>

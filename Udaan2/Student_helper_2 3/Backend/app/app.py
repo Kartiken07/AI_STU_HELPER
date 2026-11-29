@@ -288,7 +288,8 @@ def rag_chat(
     prompt_text = (
         f"Answer the following question based on the provided context.\n"
         f"If the answer is not in the context, say 'I don't have enough information to answer that.'\n"
-        f"Do not use emojis.\n\n"
+        f"Use 2-4 short sections with simple headings and short bullet points.\n"
+        f"Prefer short paragraphs over wide tables. Do not use emojis.\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {req.text}\n\n"
         f"Answer:"
