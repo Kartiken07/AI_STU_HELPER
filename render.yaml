@@ -15,6 +15,10 @@ services:
         sync: false
       - key: HUGGINGFACEHUB_API_TOKEN
         sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        value: "openai/gpt-oss-120b"
       - key: LANGCHAIN_TRACING_V2
         value: "true"
       - key: LANGCHAIN_ENDPOINT
