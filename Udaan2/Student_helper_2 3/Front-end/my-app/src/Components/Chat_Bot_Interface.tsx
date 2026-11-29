@@ -1059,8 +1059,10 @@ const ChatBot: React.FC = () => {
         }
         
         .formatted-response {
+          display: block;
           line-height: 1.8;
           font-size: 16px;
+          overflow-wrap: anywhere;
         }
         
         .formatted-response strong {
@@ -1137,6 +1139,94 @@ const ChatBot: React.FC = () => {
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
+        }
+
+        .formatted-response h1,
+        .formatted-response h2,
+        .formatted-response h5,
+        .formatted-response h6 {
+          color: #60a5fa;
+          margin: 20px 0 10px 0;
+          font-weight: 700;
+          line-height: 1.35;
+        }
+
+        .formatted-response h1 { font-size: 22px; }
+        .formatted-response h2 { font-size: 19px; }
+        .formatted-response h5,
+        .formatted-response h6 { font-size: 15px; }
+
+        .formatted-response .md-hr {
+          border: 0;
+          border-top: 1px solid rgba(148, 163, 184, 0.25);
+          margin: 18px 0;
+        }
+
+        .formatted-response .md-list {
+          margin: 12px 0;
+          padding-left: 22px;
+          color: #e2e8f0;
+        }
+
+        .formatted-response .md-list li {
+          margin: 6px 0;
+          padding-left: 4px;
+        }
+
+        .formatted-response .md-table-wrap {
+          width: 100%;
+          overflow-x: auto;
+          margin: 14px 0;
+          border: 1px solid rgba(96, 165, 250, 0.25);
+          border-radius: 12px;
+        }
+
+        .formatted-response .md-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 14px;
+          line-height: 1.55;
+        }
+
+        .formatted-response .md-table th {
+          padding: 10px 12px;
+          text-align: left;
+          white-space: nowrap;
+          color: #93c5fd;
+          background: rgba(59, 130, 246, 0.16);
+          border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .formatted-response .md-table td {
+          padding: 10px 12px;
+          vertical-align: top;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .formatted-response .md-table tbody tr:last-child td {
+          border-bottom: none;
+        }
+
+        .formatted-response code {
+          padding: 2px 6px;
+          border-radius: 6px;
+          background: rgba(15, 23, 42, 0.8);
+          color: #a7f3d0;
+          font-size: 14px;
+        }
+
+        .formatted-response a {
+          color: #60a5fa;
+          text-decoration: underline;
+        }
+
+        .formatted-response .md-quote {
+          margin: 12px 0;
+          padding: 10px 16px;
+          border-left: 3px solid #60a5fa;
+          border-radius: 8px;
+          background: rgba(59, 130, 246, 0.1);
+          color: #cbd5e1;
         }
       `}</style>
     </div>

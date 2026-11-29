@@ -43,7 +43,12 @@ app.add_middleware(
 def chat(user:ChatRequest, db:Session=Depends(get_db), current_user: models_database.User = Depends(get_current_user)):
     from model import get_workflow
     text={
-        'messages':f"Your personal guide for career development and educational planning answer based on that the query this use less emojies okay{user.text}"
+        'messages': (
+            "You are Udaan, a friendly career guide for students. "
+            "Reply in a clean chat format: 2-4 short sections with simple headings and short bullet points. "
+            "Avoid wide markdown tables and long essays; keep the answer under 250 words. "
+            "Use minimal emojis. Answer this question: " + user.text
+        )
     }
     thread_id = str(current_user.id)
     CONFIG = {
